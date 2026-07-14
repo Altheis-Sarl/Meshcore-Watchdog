@@ -12,6 +12,10 @@ VolatileRTCClock fallback_clock;
 AutoDiscoverRTCClock rtc_clock(fallback_clock);
 SensorManager sensors;
 
+#ifdef HAS_EXTERNAL_WATCHDOG
+  RP2040InternalWatchdog external_watchdog;
+#endif
+
 bool radio_init() {
   rtc_clock.begin(Wire);
   

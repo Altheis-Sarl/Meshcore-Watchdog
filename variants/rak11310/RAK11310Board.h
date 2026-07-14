@@ -12,13 +12,21 @@
 #define BATTERY_SAMPLES          8
 #define ADC_MULTIPLIER           (VBAT_DIVIDER_COMP * VBAT_MV_PER_LSB)
 
+// Reset reason bitmask returned by getResetReason()
+#define RP2040_RESET_POWERON   0x01
+#define RP2040_RESET_WATCHDOG  0x04
+#define RP2040_RESET_SOFT      0x10
+
 class RAK11310Board : public mesh::MainBoard {
 protected:
   uint8_t startup_reason;
+  uint32_t reset_reason;
 
 public:
   void begin();
   uint8_t getStartupReason() const override { return startup_reason; }
+  uint32_t getResetReason() const override { return reset_reason; }
+  const char* getResetReasonString(uint32_t reason) override;
 
 #ifdef P_LORA_TX_LED
   void onBeforeTransmit() override { digitalWrite(P_LORA_TX_LED, HIGH); }
