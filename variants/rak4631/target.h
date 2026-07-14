@@ -8,6 +8,10 @@
 #include <helpers/AutoDiscoverRTCClock.h>
 #include <helpers/sensors/EnvironmentSensorManager.h>
 
+#ifdef HAS_EXTERNAL_WATCHDOG
+  #include <helpers/NRF52InternalWatchdog.h>
+#endif
+
 #ifdef DISPLAY_CLASS
   #include <helpers/ui/SSD1306Display.h>
   extern DISPLAY_CLASS display;
@@ -22,6 +26,10 @@ extern RAK4631Board board;
 extern WRAPPER_CLASS radio_driver;
 extern AutoDiscoverRTCClock rtc_clock;
 extern EnvironmentSensorManager sensors;
+
+#ifdef HAS_EXTERNAL_WATCHDOG
+  extern NRF52InternalWatchdog external_watchdog;
+#endif
 
 bool radio_init();
 mesh::LocalIdentity radio_new_identity();
